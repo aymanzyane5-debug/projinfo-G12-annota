@@ -1,0 +1,40 @@
+# Déploiement : cp .env.example .env  (éditer)  puis  docker compose up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: annota
+      POSTGRES_USER: annota
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?définir DB_PASSWORD dans .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://annota:${DB_PASSWORD}@db:5432/annota
+      DATA_DIR: /data
+      TRUST_PROXY: "1"
+    depends_on:
+      - db
+    volumes:
+      - media:/data          # images et sauvegardes
+  caddy:                      # HTTPS automatique (Let's Encrypt) pour ${DOMAIN}
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?définir DOMAIN dans .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - web
+volumes:
+  pgdata:
+  media:
+  caddy_data:

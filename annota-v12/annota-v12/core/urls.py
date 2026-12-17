@@ -1,0 +1,33 @@
+from django.urls import path
+from . import views as v
+
+urlpatterns = [
+    path("", v.index), path("healthz", v.healthz), path("img/<int:pk>/", v.image_file),
+    path("api/login/", v.api_login), path("api/logout/", v.api_logout), path("api/logout-all/", v.api_logout_all),
+    path("api/state/", v.api_state), path("api/activity/", v.api_activity),
+    path("api/profile/", v.api_profile), path("api/password/", v.api_password), path("api/notifications/read/", v.api_notifs_read),
+    path("api/accounts/", v.api_account_create), path("api/accounts/<int:pk>/", v.api_account_update),
+    path("api/accounts/<int:pk>/delete/", v.api_account_delete),
+    path("api/platform/reset/", v.api_platform_reset),
+    path("api/projects/", v.api_project_create),
+    path("api/projects/<int:pid>/images/", v.api_images), path("api/projects/<int:pid>/distribute/", v.api_distribute),
+    path("api/projects/<int:pid>/settings/", v.api_project_settings), path("api/projects/<int:pid>/delete/", v.api_project_delete),
+    path("api/projects/<int:pid>/team/", v.api_team), path("api/projects/<int:pid>/data/", v.api_data),
+    path("api/projects/<int:pid>/export/preview/", v.api_export_preview), path("api/projects/<int:pid>/export/", v.api_export),
+    path("api/projects/<int:pid>/next/", v.api_next), path("api/projects/<int:pid>/mine/", v.api_mine),
+    path("api/assignments/<int:pk>/audio/", v.api_audio_detail),
+    path("api/assignments/<int:pk>/audio/save/", v.api_audio_save),
+    path("api/assignments/<int:pk>/audio/speakers/", v.api_audio_speaker),
+    path("api/assignments/<int:pk>/audio/<str:kind>/", v.api_audio_job),
+    path("api/skipped/file/", v.api_skipped_file), path("api/assignments/<int:pk>/take/", v.api_take),
+    path("api/queue/", v.api_queue), path("api/queue/dispatch/", v.api_dispatch),
+    path("api/assignments/<int:pk>/skip/", v.api_skip), path("api/assignments/<int:pk>/fix/", v.api_fix),
+    path("api/assignments/<int:pk>/submit/", v.api_submit), path("api/assignments/<int:pk>/reopen/", v.api_reopen),
+    path("api/heartbeat/", v.api_heartbeat), path("api/worklogs/", v.api_worklogs), path("api/worklogs/save/", v.api_worklog_save),
+    path("api/worklogs/<int:pk>/qc/", v.api_worklog_qc), path("api/worklogs/<int:pk>/delete/", v.api_worklog_delete),
+    path("api/performance/", v.api_performance), path("api/performance/export/", v.api_performance_export),
+    path("api/consensus/", v.api_consensus), path("api/consensus/<int:pk>/ranking/", v.api_consensus_ranking),
+    path("api/consensus/<int:pk>/decision/", v.api_consensus_decision), path("api/consensus/<int:pk>/dispatch/", v.api_consensus_dispatch),
+    path("api/validated/", v.api_validated), path("api/projects/<int:pid>/validated/export/", v.api_validated_export),
+    path("api/reviews/<int:pk>/", v.api_review), path("api/annotators/<int:pk>/decision/", v.api_decision),
+]

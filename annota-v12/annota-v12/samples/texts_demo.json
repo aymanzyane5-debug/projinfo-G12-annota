@@ -1,0 +1,5 @@
+[
+  {"id": "j001", "text": "Great phone, battery lasts two days."},
+  {"id": "j002", "text": "Only a dumb person would buy this garbage."},
+  "Plain strings work too: this is a neutral sentence."
+]
